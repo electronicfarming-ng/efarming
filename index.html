@@ -3,15 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Electronic Farming</title>
+  <title>Electronic Farming | Farm from your phone</title>
+  <meta name="description" content="Electronic Farming (eFarming) is an upcoming AgriTech platform that lets anyone take part in farming from a mobile phone. Join the waitlist.">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4fbf4; color: #1b3a1b; text-align: center; }
-    header { background: #2e7d32; color: white; padding: 40px 20px; }
-    main { padding: 30px 20px; max-width: 420px; margin: 0 auto; }
-    form { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4fbf4; color: #1b3a1b; line-height: 1.6; }
+    header { background: #2e7d32; color: white; padding: 48px 20px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 32px; }
+    header p { margin: 0; font-size: 18px; }
+    section { max-width: 520px; margin: 0 auto; padding: 28px 20px; }
+    h2 { color: #2e7d32; margin-top: 0; }
+    ol, ul { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .crops { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+    .crops li { background: #e1f1e1; border-radius: 20px; padding: 6px 14px; margin: 0; }
+    .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 12px 14px; border-radius: 6px; font-size: 14px; }
+    .signup { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); text-align: center; }
+    form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
     input { padding: 14px; font-size: 16px; border: 1px solid #a5c8a5; border-radius: 8px; }
     button { background: #2e7d32; color: white; border: none; padding: 14px; font-size: 16px; border-radius: 8px; }
-    #status, #message { margin-top: 16px; font-weight: bold; word-break: break-word; }
+    button:disabled { opacity: 0.6; }
+    #message { margin-top: 16px; font-weight: bold; word-break: break-word; }
+    footer { text-align: center; padding: 24px 20px; font-size: 13px; color: #5a7a5a; }
   </style>
 </head>
 <body>
@@ -20,8 +33,34 @@
     <p>Farm from your phone. Real crops, real farms.</p>
   </header>
 
-  <main>
+  <section>
+    <h2>What is eFarming?</h2>
+    <p>Electronic Farming (eFarming) is an upcoming AgriTech platform that makes farming accessible to anyone with a smartphone. You follow each stage of the farming process on an app, while professional farmers carry out the real work on real farms.</p>
+  </section>
+
+  <section>
+    <h2>How it will work</h2>
+    <ol>
+      <li>Pick a crop in the app.</li>
+      <li>Follow your farm through each stage: land preparation, planting, watering, fertilizing and growth.</li>
+      <li>At harvest, choose what to do with your produce, such as delivery to your address or reinvesting in another cycle.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>First crops</h2>
+    <ul class="crops">
+      <li>Maize</li>
+      <li>Ugwu</li>
+      <li>Spinach</li>
+      <li>Leafy vegetables</li>
+    </ul>
+    <p>More crops will be added later based on demand.</p>
+  </section>
+
+  <section class="signup">
     <h2>Join the waitlist</h2>
+    <p>Be among the first to hear when eFarming launches.</p>
     <form id="waitlistForm">
       <input type="text" id="fullName" placeholder="Full name" required>
       <input type="text" id="contact" placeholder="Email or phone number" required>
@@ -29,34 +68,30 @@
       <button type="submit" id="submitBtn">Join waitlist</button>
     </form>
     <p id="message"></p>
-    <p id="status">Checking...</p>
-  </main>
+  </section>
+
+  <section>
+    <p class="note">eFarming is still in development. Joining the waitlist is free and is not a payment, an investment, or a guarantee of any product or return. We will only use your details to contact you about the launch.</p>
+  </section>
+
+  <footer>&copy; 2026 Electronic Farming</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    window.onerror = function (msg, src, line) {
-      document.getElementById("status").textContent = "JS error: " + msg + " (line " + line + ")";
-    };
+    var messageEl = document.getElementById("message");
+    var formEl = document.getElementById("waitlistForm");
+    var btnEl = document.getElementById("submitBtn");
 
     var SUPABASE_URL = "https://wemetctpztpmnjvchjia.supabase.co";
     var SUPABASE_KEY = "sb_publishable_0wPgazc9-f3xmcS7rCPrCA_EzNSQ1Tz";
 
-    var status = document.getElementById("status");
-    var message = document.getElementById("message");
-    var form = document.getElementById("waitlistForm");
-    var db = null;
+    var db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-    if (window.supabase) {
-      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      status.textContent = "Ready: script loaded";
-    } else {
-      status.textContent = "Problem: Supabase library did not load (check internet)";
-    }
-
-    form.addEventListener("submit", async function (event) {
+    formEl.addEventListener("submit", async function (event) {
       event.preventDefault();
-      if (!db) { message.textContent = "Cannot save: library not loaded."; return; }
-      message.textContent = "Saving...";
+      if (!db) { messageEl.textContent = "Sorry, something failed to load. Please refresh and try again."; return; }
+      btnEl.disabled = true;
+      messageEl.textContent = "Saving...";
       try {
         var result = await db.from("waitlist").insert({
           full_name: document.getElementById("fullName").value.trim(),
@@ -64,14 +99,16 @@
           location: document.getElementById("location").value.trim()
         });
         if (result.error) {
-          message.textContent = "Error: " + result.error.message;
+          messageEl.textContent = "Sorry, we could not save your details. Please try again.";
+          console.log(result.error);
         } else {
-          message.textContent = "You're on the list! 🌽 Thank you.";
-          form.reset();
+          messageEl.textContent = "You're on the list! 🌽 We'll contact you when eFarming launches.";
+          formEl.reset();
         }
       } catch (e) {
-        message.textContent = "Failed: " + e.message;
+        messageEl.textContent = "Network problem. Please check your connection and try again.";
       }
+      btnEl.disabled = false;
     });
   </script>
 </body>
