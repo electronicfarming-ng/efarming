@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronic Farming</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4fbf4; color: #1b3a1b; text-align: center; }
+    header { background: #2e7d32; color: white; padding: 40px 20px; }
+    main { padding: 30px 20px; max-width: 420px; margin: 0 auto; }
+    form { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    input { padding: 14px; font-size: 16px; border: 1px solid #a5c8a5; border-radius: 8px; }
+    button { background: #2e7d32; color: white; border: none; padding: 14px; font-size: 16px; border-radius: 8px; }
+    #status, #message { margin-top: 16px; font-weight: bold; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌽 Electronic Farming</h1>
+    <p>Farm from your phone. Real crops, real farms.</p>
+  </header>
+
+  <main>
+    <h2>Join the waitlist</h2>
+    <form id="waitlistForm">
+      <input type="text" id="fullName" placeholder="Full name" required>
+      <input type="text" id="contact" placeholder="Email or phone number" required>
+      <input type="text" id="location" placeholder="Your city or town">
+      <button type="submit" id="submitBtn">Join waitlist</button>
+    </form>
+    <p id="message"></p>
+    <p id="status">Checking...</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.onerror = function (msg, src, line) {
+      document.getElementById("status").textContent = "JS error: " + msg + " (line " + line + ")";
+    };
+
+    var SUPABASE_URL = "https://wemetctpztpmnjvchjia.supabase.co";
+    var SUPABASE_KEY = "sb_publishable_0wPgazc9-f3xmcS7rCPrCA_EzNSQ1Tz";
+
+    var status = document.getElementById("status");
+    var message = document.getElementById("message");
+    var form = document.getElementById("waitlistForm");
+    var db = null;
+
+    if (window.supabase) {
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      status.textContent = "Ready: script loaded";
+    } else {
+      status.textContent = "Problem: Supabase library did not load (check internet)";
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (!db) { message.textContent = "Cannot save: library not loaded."; return; }
+      message.textContent = "Saving...";
+      try {
+        var result = await db.from("waitlist").insert({
+          full_name: document.getElementById("fullName").value.trim(),
+          contact: document.getElementById("contact").value.trim(),
+          location: document.getElementById("location").value.trim()
+        });
+        if (result.error) {
+          message.textContent = "Error: " + result.error.message;
+        } else {
+          message.textContent = "You're on the list! 🌽 Thank you.";
+          form.reset();
+        }
+      } catch (e) {
+        message.textContent = "Failed: " + e.message;
+      }
+    });
+  </script>
+</body>
+</html>
