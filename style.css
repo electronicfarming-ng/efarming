@@ -132,3 +132,70 @@ footer { text-align: center; padding: 24px 20px; font-size: 13px; color: #5a7a5a
 .topbar button { background: white; color: var(--green); padding: 8px 16px; }
 
 .hidden { display: none; }
+
+.crop-list { display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card .emoji { font-size: 36px; }
+.card .info { flex: 1; text-align: left; }
+.card .info strong { display: block; font-size: 18px; }
+.card .info small { color: #5a7a5a; }
+.card button { padding: 10px 16px; font-size: 14px; }
+
+.stage-badge {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.farm-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  text-align: left;
+}
+.farm-head { display: flex; align-items: center; gap: 14px; }
+.farm-head .emoji { font-size: 36px; }
+.farm-head strong { display: block; font-size: 18px; }
+.farm-head small { color: #5a7a5a; }
+
+.progress-bar {
+  background: var(--green-light);
+  border-radius: 10px;
+  height: 10px;
+  margin: 14px 0 10px;
+  overflow: hidden;
+}
+.progress-fill { background: var(--green); height: 100%; }
+
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li {
+  padding: 6px 0 6px 30px;
+  position: relative;
+  color: #8aa58a;
+  margin: 0;
+  font-size: 14px;
+}
+.timeline li::before {
+  content: "○";
+  position: absolute;
+  left: 4px;
+}
+.timeline li.done { color: var(--text); }
+.timeline li.done::before { content: "✓"; color: var(--green); font-weight: bold; }
+.timeline li.current { color: var(--green); font-weight: bold; }
+.timeline li.current::before { content: "●"; color: var(--green); }
