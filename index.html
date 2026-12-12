@@ -8,11 +8,22 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <nav class="nav">
+    <a class="brand" href="index.html">🌽 eFarming</a>
+    <div class="nav-links">
+      <a class="btn btn-sm btn-ghost" href="login.html">Log in</a>
+      <a class="btn btn-sm" href="signup.html">Get started</a>
+    </div>
+  </nav>
+
   <header>
-    <h1>🌽 Electronic Farming</h1>
-    <p>Farm from your phone. Real crops, real farms.</p>
+    <h1>Farm from your phone 📱🌾</h1>
+    <p>Real crops on real farms, followed stage by stage on your screen.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#waitlist">Join the waitlist</a>
+      <a class="btn btn-outline-light" href="signup.html">Create account</a>
+    </div>
   </header>
-  <p style="text-align:center"><a href="signup.html">Create an account</a> | <a href="login.html">Log in</a></p>
 
   <section>
     <h2>What is eFarming?</h2>
@@ -21,38 +32,47 @@
 
   <section>
     <h2>How it will work</h2>
-    <ol>
-      <li>Pick a crop in the app.</li>
-      <li>Follow your farm through each stage: land preparation, planting, watering, fertilizing and growth.</li>
-      <li>At harvest, choose what to do with your produce, such as delivery to your address or reinvesting in another cycle.</li>
-    </ol>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">🌱</div>
+        <div><strong>Pick a crop</strong><span>Choose from maize, ugwu, spinach and more.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">📈</div>
+        <div><strong>Follow your farm</strong><span>Watch land preparation, planting, watering, fertilizing and growth.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">🧺</div>
+        <div><strong>Choose at harvest</strong><span>Get delivery to your address or reinvest in another cycle.</span></div>
+      </div>
+    </div>
   </section>
 
   <section>
     <h2>First crops</h2>
     <ul class="crops">
-      <li>Maize</li>
-      <li>Ugwu</li>
-      <li>Spinach</li>
-      <li>Leafy vegetables</li>
+      <li>🌽 Maize</li>
+      <li>🥬 Ugwu</li>
+      <li>🍃 Spinach</li>
+      <li>🥗 Leafy vegetables</li>
     </ul>
-    <p>More crops will be added later based on demand.</p>
+    <p class="sub">More crops will be added later based on demand.</p>
   </section>
 
-  <section class="signup">
+  <section class="signup" id="waitlist">
     <h2>Join the waitlist</h2>
-    <p>Be among the first to hear when eFarming launches.</p>
+    <p class="sub">Be among the first to hear when eFarming launches.</p>
     <form id="waitlistForm">
       <input type="text" id="fullName" placeholder="Full name" required>
       <input type="text" id="contact" placeholder="Email or phone number" required>
       <input type="text" id="location" placeholder="Your city or town">
-      <button type="submit" id="submitBtn">Join waitlist</button>
+      <button type="submit" id="submitBtn">Join waitlist 🌱</button>
     </form>
     <p id="message"></p>
   </section>
 
   <section>
-    <p class="note">eFarming is still in development. Joining the waitlist is free and is not a payment, an investment, or a guarantee of any product or return. We will only use your details to contact you about the launch.</p>
+    <p class="note">eFarming is still in development. Joining the waitlist is free and is not a payment, an investment, or a guarantee of any product or return. We will only use your details to contact you about the launch. The account dashboard is a demo only.</p>
   </section>
 
   <footer>&copy; 2026 Electronic Farming</footer>
