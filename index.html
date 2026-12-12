@@ -5,33 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Electronic Farming | Farm from your phone</title>
   <meta name="description" content="Electronic Farming (eFarming) is an upcoming AgriTech platform that lets anyone take part in farming from a mobile phone. Join the waitlist.">
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4fbf4; color: #1b3a1b; line-height: 1.6; }
-    header { background: #2e7d32; color: white; padding: 48px 20px; text-align: center; }
-    header h1 { margin: 0 0 8px; font-size: 32px; }
-    header p { margin: 0; font-size: 18px; }
-    section { max-width: 520px; margin: 0 auto; padding: 28px 20px; }
-    h2 { color: #2e7d32; margin-top: 0; }
-    ol, ul { padding-left: 22px; }
-    li { margin-bottom: 8px; }
-    .crops { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
-    .crops li { background: #e1f1e1; border-radius: 20px; padding: 6px 14px; margin: 0; }
-    .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 12px 14px; border-radius: 6px; font-size: 14px; }
-    .signup { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); text-align: center; }
-    form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-    input { padding: 14px; font-size: 16px; border: 1px solid #a5c8a5; border-radius: 8px; }
-    button { background: #2e7d32; color: white; border: none; padding: 14px; font-size: 16px; border-radius: 8px; }
-    button:disabled { opacity: 0.6; }
-    #message { margin-top: 16px; font-weight: bold; word-break: break-word; }
-    footer { text-align: center; padding: 24px 20px; font-size: 13px; color: #5a7a5a; }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header>
     <h1>🌽 Electronic Farming</h1>
     <p>Farm from your phone. Real crops, real farms.</p>
   </header>
+  <p style="text-align:center"><a href="signup.html">Create an account</a> | <a href="login.html">Log in</a></p>
 
   <section>
     <h2>What is eFarming?</h2>
@@ -77,39 +58,7 @@
   <footer>&copy; 2026 Electronic Farming</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    var messageEl = document.getElementById("message");
-    var formEl = document.getElementById("waitlistForm");
-    var btnEl = document.getElementById("submitBtn");
-
-    var SUPABASE_URL = "https://wemetctpztpmnjvchjia.supabase.co";
-    var SUPABASE_KEY = "sb_publishable_0wPgazc9-f3xmcS7rCPrCA_EzNSQ1Tz";
-
-    var db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-
-    formEl.addEventListener("submit", async function (event) {
-      event.preventDefault();
-      if (!db) { messageEl.textContent = "Sorry, something failed to load. Please refresh and try again."; return; }
-      btnEl.disabled = true;
-      messageEl.textContent = "Saving...";
-      try {
-        var result = await db.from("waitlist").insert({
-          full_name: document.getElementById("fullName").value.trim(),
-          contact: document.getElementById("contact").value.trim(),
-          location: document.getElementById("location").value.trim()
-        });
-        if (result.error) {
-          messageEl.textContent = "Sorry, we could not save your details. Please try again.";
-          console.log(result.error);
-        } else {
-          messageEl.textContent = "You're on the list! 🌽 We'll contact you when eFarming launches.";
-          formEl.reset();
-        }
-      } catch (e) {
-        messageEl.textContent = "Network problem. Please check your connection and try again.";
-      }
-      btnEl.disabled = false;
-    });
-  </script>
+  <script src="js/config.js"></script>
+  <script src="js/waitlist.js"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Electronic Farming</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🌽 Electronic Farming</h1>
+    <p>Create your account</p>
+  </header>
+
+  <div class="auth-box">
+    <form id="signupForm">
+      <input type="text" id="fullName" placeholder="Full name" required>
+      <input type="email" id="email" placeholder="Email address" required>
+      <input type="password" id="password" placeholder="Password (at least 6 characters)" minlength="6" required>
+      <button type="submit" id="submitBtn">Create account</button>
+    </form>
+    <p id="message"></p>
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
