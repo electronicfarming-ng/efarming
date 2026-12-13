@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Land | Electronic Farming</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <a href="dashboard.html" style="color:white;text-decoration:none;font-weight:700">← Dashboard</a>
+    <div class="topbar-right">
+      <span class="points-badge" id="pointsBadge">⭐ ...</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>🏞️ My land</h2>
+    <p class="sub">Swipe your finger across the bush to clear it. Demo game: points have no cash value.</p>
+
+    <div id="plotTabs" class="plot-tabs"></div>
+
+    <div id="gameArea">
+      <p class="clear-meter" id="meter">Loading your land...</p>
+      <div class="progress-bar"><div class="progress-fill" id="clearFill" style="width:0%"></div></div>
+      <div class="plot-wrap"><div class="plot-grid" id="plotGrid"></div></div>
+      <p class="tool-line" id="toolLine"></p>
+    </div>
+
+    <p id="message"></p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
