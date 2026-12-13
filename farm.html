@@ -16,7 +16,7 @@
 
   <section>
     <h2>🏞️ My land</h2>
-    <p class="sub">Swipe your finger across the bush to clear it. Demo game: points have no cash value.</p>
+    <p class="sub">Swipe across the bush to clear it, then plant. Demo game: points have no cash value.</p>
 
     <div id="plotTabs" class="plot-tabs"></div>
 
@@ -25,9 +25,22 @@
       <div class="progress-bar"><div class="progress-fill" id="clearFill" style="width:0%"></div></div>
       <div class="plot-wrap"><div class="plot-grid" id="plotGrid"></div></div>
       <p class="tool-line" id="toolLine"></p>
+
+      <div id="cropArea" class="hidden">
+        <h2 style="margin-top:24px">🌱 Plant your crops</h2>
+        <p class="sub">Each plot has one maize bed and one vegetable bed.</p>
+        <div id="beds" class="beds"></div>
+      </div>
     </div>
 
     <p id="message"></p>
+  </section>
+
+  <section>
+    <h2>🧺 Seed shop</h2>
+    <p class="sub">Buy seeds with Farm Points, then plant them on a cleared plot.</p>
+    <div id="seedShop" class="crop-list"></div>
+    <p id="seedMessage"></p>
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
