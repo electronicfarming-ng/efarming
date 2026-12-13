@@ -208,7 +208,7 @@ async function buyPlot() {
       : "Could not buy land. Please try again.";
     console.log(result.error);
   } else {
-    msg.textContent = "Land bought! 🎉 Clearing the bush comes in the next step.";
+    msg.textContent = "Land bought! 🎉 Tap 'Go to my land' to clear the bush.";
     await loadProfile();
     await loadPlots();
   }
