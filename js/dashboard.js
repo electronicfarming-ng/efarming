@@ -17,6 +17,10 @@ const STAGE_ORDER = [
 ];
 
 const messageEl = document.getElementById("message");
+let currentUser = null;
+let currentPoints = 0;
+
+/* ---------- Cards and crops (unchanged) ---------- */
 
 function makeCard(emoji, title, subtitle) {
   const card = document.createElement("div");
@@ -142,6 +146,99 @@ async function startFarm(crop, btn) {
   btn.disabled = false;
 }
 
+/* ---------- Points and land (new) ---------- */
+
+function showPoints(points) {
+  currentPoints = points;
+  document.getElementById("pointsBadge").textContent = "⭐ " + points;
+  document.getElementById("pointsBig").textContent = points;
+  document.getElementById("shopBalance").textContent = points + " points";
+}
+
+async function loadProfile() {
+  const result = await db
+    .from("profiles")
+    .select("points, is_pioneer")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (result.error || !result.data) {
+    document.getElementById("pointsBadge").textContent = "⭐ --";
+    document.getElementById("pointsBig").textContent = "--";
+    console.log(result.error);
+    return null;
+  }
+
+  showPoints(result.data.points);
+  return result.data;
+}
+
+async function loadPlots() {
+  const info = document.getElementById("plotsInfo");
+  const result = await db.from("plots").select("id");
+  if (result.error) {
+    info.textContent = "Could not load your land.";
+    return;
+  }
+  const n = result.data.length;
+  info.textContent = n === 0
+    ? "You don't own any land yet."
+    : "You own " + n + (n === 1 ? " plot" : " plots") + " of land.";
+}
+
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+function openShop() {
+  document.getElementById("shopMessage").textContent = "";
+  openModal("shopModal");
+}
+
+async function buyPlot() {
+  const btn = document.getElementById("buyPlotBtn");
+  const msg = document.getElementById("shopMessage");
+  btn.disabled = true;
+  msg.textContent = "Buying...";
+
+  const result = await db.rpc("buy_plot");
+
+  if (result.error) {
+    msg.textContent = result.error.message.indexOf("Not enough points") !== -1
+      ? "Not enough points for this plot."
+      : "Could not buy land. Please try again.";
+    console.log(result.error);
+  } else {
+    msg.textContent = "Land bought! 🎉 Clearing the bush comes in the next step.";
+    await loadProfile();
+    await loadPlots();
+  }
+  btn.disabled = false;
+}
+
+function welcomeKey() { return "efarming_welcome_" + currentUser.id; }
+
+function maybeShowWelcome(profile) {
+  if (!profile) return;
+  try {
+    if (localStorage.getItem(welcomeKey())) return;
+  } catch (e) {}
+
+  document.getElementById("welcomeTitle").textContent = profile.is_pioneer
+    ? "Welcome, pioneer! 🌟"
+    : "Welcome to eFarming! 🌱";
+  document.getElementById("welcomeText").textContent =
+    "You have " + profile.points + " Farm Points (demo points, no cash value). " +
+    "Use them to buy your first plot of land, then seeds and tools.";
+  openModal("welcomeModal");
+}
+
+function dismissWelcome() {
+  try { localStorage.setItem(welcomeKey(), "1"); } catch (e) {}
+  closeModal("welcomeModal");
+}
+
+/* ---------- Page start ---------- */
+
 async function loadDashboard() {
   const result = await db.auth.getSession();
   const session = result.data.session;
@@ -151,17 +248,29 @@ async function loadDashboard() {
     return;
   }
 
-  const user = session.user;
-  const name = (user.user_metadata && user.user_metadata.full_name) || user.email;
+  currentUser = session.user;
+  const name = (currentUser.user_metadata && currentUser.user_metadata.full_name) || currentUser.email;
   document.getElementById("welcome").textContent = "Welcome, " + name + " 🌽";
 
   loadFarms();
   loadCrops();
+  loadPlots();
+  const profile = await loadProfile();
+  maybeShowWelcome(profile);
 }
 
 document.getElementById("logoutBtn").addEventListener("click", async function () {
   await db.auth.signOut();
   window.location.href = "login.html";
 });
+
+document.getElementById("openShopBtn").addEventListener("click", openShop);
+document.getElementById("closeShopBtn").addEventListener("click", function () { closeModal("shopModal"); });
+document.getElementById("buyPlotBtn").addEventListener("click", buyPlot);
+document.getElementById("welcomeBuyBtn").addEventListener("click", function () {
+  dismissWelcome();
+  openShop();
+});
+document.getElementById("welcomeLaterBtn").addEventListener("click", dismissWelcome);
 
 loadDashboard();
