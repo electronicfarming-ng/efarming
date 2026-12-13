@@ -393,4 +393,53 @@ body.auth-page {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-                   }
+}
+
+.points-badge {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--green-dark);
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.wallet {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  text-align: center;
+}
+.wallet .big { font-size: 34px; font-weight: 800; color: var(--green); margin: 0; }
+.wallet .small { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease both;
+}
+.modal {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  padding: 28px 22px;
+  text-align: center;
+  animation: pop 0.35s ease both;
+}
+.modal .modal-icon { font-size: 54px; animation: bob 3s ease-in-out infinite; }
+.modal h2 { margin: 8px 0; }
+.modal p { color: var(--muted); margin: 6px 0; }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.price-tag { font-weight: 700; color: var(--green); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
