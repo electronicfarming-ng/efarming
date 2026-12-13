@@ -443,3 +443,37 @@ body.auth-page {
 .price-tag { font-weight: 700; color: var(--green); }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.plot-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+.plot-tabs button { padding: 8px 16px; font-size: 14px; }
+.plot-tabs button.active { box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.35); }
+.plot-tabs button.inactive { background: var(--green-light); color: var(--green); box-shadow: none; }
+
+.plot-wrap {
+  background: #5d4037;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+.plot-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tile {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  transition: background 0.2s ease;
+}
+.tile.bush { background: #2e7d32; }
+.tile.cleared { background: #795548; }
+.tile.just { animation: pop 0.3s ease both; }
+
+.tool-line { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+.clear-meter { text-align: center; font-weight: 700; margin: 14px 0 8px; }
